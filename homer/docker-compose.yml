@@ -1,0 +1,15 @@
+services:
+  homer:
+    image: b4bz/homer:latest
+    container_name: homer
+    restart: unless-stopped
+    ports:
+      - "3005:8080"
+    volumes:
+      - homer-data:/www/assets
+    environment:
+      - INIT_ASSETS=1 # 首次啟動時初始化預設配置
+
+volumes:
+  homer-data:
+    driver: local

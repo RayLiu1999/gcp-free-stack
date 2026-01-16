@@ -1,0 +1,14 @@
+services:
+  dashdot:
+    image: mauricenino/dashdot:latest
+    container_name: dashdot
+    restart: unless-stopped
+    ports:
+      - "3006:3001"
+    volumes:
+      - /:/mnt/host:ro
+    privileged: true
+    environment:
+      # 用來顯示正確的網路流量，請更換成你主要的網卡名稱 (通常是 ens4 或 eth0)
+      - DASHDOT_WIDGET_LIST=os,cpu,storage,ram,network
+      # - DASHDOT_OVERRIDE_OS=Ubuntu
